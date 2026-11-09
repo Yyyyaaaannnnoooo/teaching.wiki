@@ -1,7 +1,3 @@
-Here is your guide with Windows variants woven in. I've kept your structure and wording intact, and added Windows instructions inline where a terminal command is needed, plus a note where the path style changes.
-
----
-
 ### Complete Installation and Configuration Guide
 
 #### Step 1: Install Pandoc (macOS / Windows)
