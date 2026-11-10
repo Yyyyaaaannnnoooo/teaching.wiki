@@ -62,7 +62,7 @@ This is the foundation for ensuring your `.bib` file can update automatically.
 
 #### Step 4: Download the `.csl` Style File
 
-1. **Visit the official repository**: `https://github.com/citation-style-language/styles`.
+1. **Visit the official repository**: [https://github.com/citation-style-language/styles](https://github.com/citation-style-language/styles).
 2. **Search for the style**: Press `t` to activate GitHub's file search, then type `apa-6th-edition.csl`.
 3. **Download the original file**: Click the file, then click the **"Raw"** button in the upper right corner. Right-click to save it to a directory of your choice (e.g., `/path/to/your/styles/apa-6th-edition.csl` on macOS, or `C:\path\to\your\styles\apa-6th-edition.csl` on Windows).
 
