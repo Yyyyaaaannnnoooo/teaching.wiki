@@ -1,6 +1,6 @@
-# Publishing with Eleventy
+# Publishing with Eleventy (macOS & Windows Edition)
 
-A step-by-step guide to setting up a static blog using [Eleventy (11ty)](https://www.11ty.dev/), with Markdown support and BibLaTeX citation handling — **with Windows commands throughout**.
+A step-by-step guide to setting up a static blog using [Eleventy (11ty)](https://www.11ty.dev/), with Markdown support and BibLaTeX citation handling.
 
 ---
 
@@ -32,14 +32,14 @@ Before you begin, make sure you have the following installed:
 - A code editor such as [VS Code](https://code.visualstudio.com/) or [VS Codium](https://vscodium.com/)
 - A `.bib` file if you plan to use BibLaTeX citations
 
-Verify your installation (works in both Command Prompt and PowerShell):
+Verify your installation (works in every shell):
 
-```cmd
+```bash
 node --version
 npm --version
 ```
 
-> **Tip:** Most commands below work in both **Command Prompt (cmd)** and **PowerShell**. Where they differ, both variants are shown.
+> **Tip:** Most commands below work in both **macOS/Linux (bash/zsh)** and **Windows**. Where they differ, both variants are shown.
 
 ---
 
@@ -47,7 +47,13 @@ npm --version
 
 ### 1. Create the project directory
 
-**Command Prompt:**
+**macOS / Linux:**
+```bash
+mkdir publishing
+cd publishing
+```
+
+**Command Prompt (cmd):**
 ```cmd
 mkdir publishing
 cd publishing
@@ -63,7 +69,7 @@ Set-Location publishing
 
 ### 2. Initialize the project
 
-```cmd
+```bash
 npm init -y
 ```
 
@@ -71,7 +77,7 @@ This creates a `package.json` file with default settings.
 
 ### 3. Install Eleventy
 
-```cmd
+```bash
 npm install @11ty/eleventy
 ```
 
@@ -81,7 +87,12 @@ npm install @11ty/eleventy
 
 Create the following folders inside your `publishing` directory:
 
-**Command Prompt:**
+**macOS / Linux:**
+```bash
+mkdir _includes posts
+```
+
+**Command Prompt (cmd):**
 ```cmd
 mkdir _includes posts
 ```
@@ -93,7 +104,13 @@ New-Item -ItemType Directory -Name _includes, posts
 
 Create the supporting files at the root:
 
-**Command Prompt:**
+**macOS / Linux:**
+```bash
+touch index.html
+touch .eleventyignore
+```
+
+**Command Prompt (cmd):**
 ```cmd
 type nul > index.html
 type nul > .eleventyignore
@@ -132,9 +149,9 @@ publishing/
 
 ## Serving the Site
 
-Start the Eleventy development server:
+Start the Eleventy development server (same on every platform):
 
-```cmd
+```bash
 npx @11ty/eleventy --serve
 ```
 
@@ -165,7 +182,7 @@ This will:
 
 [markdown-it](https://github.com/markdown-it/markdown-it) is a fast, extensible Markdown parser.
 
-```cmd
+```bash
 npm install markdown-it
 ```
 
@@ -173,7 +190,7 @@ npm install markdown-it
 
 [markdown-it-biblatex](https://github.com/arothuis/markdown-it-biblatex) enables BibLaTeX-style citations inside your Markdown files.
 
-```cmd
+```bash
 npm install @arothuis/markdown-it-biblatex
 ```
 
@@ -236,7 +253,12 @@ Used for individual blog posts — adds a "go home" link:
 
 Create an `eleventy.config.js` file in the root of your project. This file controls passthrough copies, watch targets, and Markdown plugin setup.
 
-**Command Prompt:**
+**macOS / Linux:**
+```bash
+touch eleventy.config.js
+```
+
+**Command Prompt (cmd):**
 ```cmd
 type nul > eleventy.config.js
 ```
@@ -272,8 +294,9 @@ module.exports = async function (eleventyConfig) {
     eleventyConfig.amendLibrary("md", (mdLib) => {
         mdLib.use(mdBibLatex, {
             // Replace this with the absolute path to your own .bib file
-            // On Windows use forward slashes (C:/...) or escaped backslashes (C:\\...)
-            bibPath: "C:/Users/YourName/Documents/zotero/zotero-library.bib",
+            // macOS/Linux: "/Users/YourName/Documents/zotero/zotero-library.bib"
+            // Windows: "C:/Users/YourName/Documents/zotero/zotero-library.bib"
+            bibPath: "/Users/YourName/Documents/zotero/zotero-library.bib",
 
             // Heading shown above the bibliography
             bibliographyTitle: '<h2 class="bibliography-title">Bibliography</h2>',
@@ -287,7 +310,9 @@ module.exports = async function (eleventyConfig) {
 };
 ```
 
-> **Important (Windows path):** `bibPath` must be an **absolute path** to your `.bib` file. A single backslash is an escape character in JavaScript strings, so use **forward slashes** (`C:/Users/...`) or **double backslashes** (`C:\\Users\\...`). Never use single backslashes like `"C:\Users\..."`.
+> **Important (path format):** `bibPath` must be an **absolute path** to your `.bib` file.
+> - **macOS / Linux:** use forward slashes, e.g. `/Users/YourName/Documents/zotero/zotero-library.bib`.
+> - **Windows:** a single backslash is an escape character in JavaScript strings, so use **forward slashes** (`C:/Users/...`) or **double backslashes** (`C:\\Users\\...`). Never use single backslashes like `"C:\Users\..."`.
 
 ---
 
@@ -295,7 +320,7 @@ module.exports = async function (eleventyConfig) {
 
 Eleventy reads `.eleventyignore` to know which files and folders it should **not** process. This is important when you keep notes (e.g., an Obsidian vault) or documentation inside the project — otherwise Eleventy will try to render them as pages.
 
-Create `.eleventyignore` in the project root (see [Directory Structure](#directory-structure) for the Windows command) and add:
+Create `.eleventyignore` in the project root (see [Directory Structure](#directory-structure) for the platform-specific command) and add:
 
 ```
 README.md
@@ -315,7 +340,12 @@ To avoid repeating `layout` and `tags` in every post's front matter, Eleventy le
 
 Create `posts/posts.json`:
 
-**Command Prompt:**
+**macOS / Linux:**
+```bash
+touch posts/posts.json
+```
+
+**Command Prompt (cmd):**
 ```cmd
 type nul > posts\posts.json
 ```
@@ -392,7 +422,13 @@ What each part does:
 
 Create a `css/` directory at the root of your project and add your stylesheet(s):
 
-**Command Prompt:**
+**macOS / Linux:**
+```bash
+mkdir css
+touch css/style.css
+```
+
+**Command Prompt (cmd):**
 ```cmd
 mkdir css
 type nul > css\style.css
@@ -421,17 +457,17 @@ Eleventy will automatically copy everything in `css/` to the output directory th
 | `Cannot find module '@arothuis/markdown-it-biblatex'` | Run `npm install @arothuis/markdown-it-biblatex` again from the project root. |
 | Citations do not render | Verify `bibPath` is an absolute path and the `.bib` file exists. On Windows, use forward slashes or escaped backslashes. |
 | Images not appearing | Check the file extension is in your passthrough-copy rules (e.g., `.webp` is not included by default — add it if needed). |
-| Changes not reflected in browser | Ensure `--serve` is running and your browser is not caching aggressively (hard reload with `Ctrl+F5`). |
+| Changes not reflected in browser | Ensure `--serve` is running and your browser is not caching aggressively (hard reload with `Ctrl+F5` on Windows, `Cmd+Shift+R` on macOS). |
 | Posts missing layout or tags | Confirm the data file is named exactly like its folder (`posts/posts.json`) and sits inside that folder. |
 | Post title shows as "undefined" or blank | Check the front matter block is the very first thing in the `.md` file and uses `title: ...`. |
 | Home page lists no posts | Ensure posts have the `post` tag (via `posts.json`), front matter is valid, and `collections.post` matches the tag name exactly. |
 | `README.md` / Obsidian notes appear on the site | Add them to `.eleventyignore` (`README.md`, `.obsidian`). |
-| `'touch' is not recognized` | `touch` doesn't exist on Windows. Use `type nul > file` (cmd) or `New-Item -ItemType File` (PowerShell). |
-| `'mkdir' is not recognized as an internal command` | Use the short alias `md` in cmd, or run the command in PowerShell. |
-| `EACCES` / permission errors | Run the terminal **as Administrator**, or better, avoid installing Node into a protected location. Do not use `sudo`-style elevation with npm. |
-| `npx` "not recognized" or hangs | Confirm Node.js is on `PATH` with `where node`, and reopen the terminal after installing Node. |
-| Long path errors (`ENAMETOOLONG`) | Enable long paths: run `git config --system core.longpaths true` and enable the `LongPathsEnabled` registry setting. |
-| `bibPath` file not found | Verify with `dir "C:\Users\...\zotero-library.bib"`. Use forward slashes (`C:/...`) or escaped backslashes (`C:\\...`) in the config. |
+| `'touch' is not recognized` (Windows) | `touch` doesn't exist on Windows. Use `type nul > file` (cmd) or `New-Item -ItemType File` (PowerShell). |
+| `'mkdir' is not recognized as an internal command` (Windows) | Use the short alias `md` in cmd, or run the command in PowerShell. |
+| `EACCES` / permission errors | On macOS/Linux, avoid using `sudo` with `npm`; fix directory permissions instead. On Windows, run the terminal as Administrator or install Node in a user-writable location. |
+| `npx` "not recognized" or hangs | Confirm Node.js is on `PATH` (`where node` on Windows, `which node` on macOS/Linux), and reopen the terminal after installing Node. |
+| Long path errors (`ENAMETOOLONG`) on Windows | Enable long paths: run `git config --system core.longpaths true` and enable the `LongPathsEnabled` registry setting. |
+| `bibPath` file not found | macOS/Linux: verify with `ls "/Users/.../zotero-library.bib"`. Windows: `dir "C:\Users\...\zotero-library.bib"`. Use the correct path format for your OS. |
 
 ---
 
@@ -446,6 +482,7 @@ Eleventy will automatically copy everything in `css/` to the output directory th
 | List files | `ls` | `dir` | `Get-ChildItem` |
 | Remove dir | `rm -rf foo` | `rmdir /s /q foo` | `Remove-Item -Recurse -Force foo` |
 | Show current dir | `pwd` | `cd` | `Get-Location` |
+| Check Node on PATH | `which node` | `where node` | `Get-Command node` |
 
 All `npm` / `npx` commands, the layout HTML files, the data files, and `eleventy.config.js` are identical across platforms.
 
