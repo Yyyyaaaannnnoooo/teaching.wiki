@@ -25,7 +25,7 @@ Before you begin, make sure you have the following installed:
 
 - **Node.js** (v18 or later recommended) — [Download](https://nodejs.org/)
 - **npm** (comes bundled with Node.js)
-- A code editor such as [VS Code](https://code.visualstudio.com/)
+- A code editor such as [VS Code](https://code.visualstudio.com/) or [VS Codium](https://vscodium.com/)
 - A `.bib` file if you plan to use BibLaTeX citations
 
 Verify your installation:
