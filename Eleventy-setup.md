@@ -1,4 +1,4 @@
-# Publishing with Eleventy (macOS & Windows Edition)
+# Publishing with Eleventy
 
 A step-by-step guide to setting up a static blog using [Eleventy (11ty)](https://www.11ty.dev/), with Markdown support and BibLaTeX citation handling.
 
